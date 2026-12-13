@@ -7,7 +7,6 @@ import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
 const apply = process.argv.includes("--apply");
-const assets = path.join(root, "src/assets");
 const postsDir = path.join(root, "src/content/posts");
 
 // 1. 先把带空格的目录改名：Markdown 的 ![](a b.jpg) 会解析失败
