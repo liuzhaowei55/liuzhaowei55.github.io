@@ -31,7 +31,7 @@ slug: "144"
 
 ## [Bookmarks clean up](https://chrome.google.com/webstore/detail/bookmarks-clean-up/oncbjlgldmiagjophlhobkogeladjijl)
 
-![](/uploads/2020/05/unnamed-1024x640.jpg)
+![](/uploads/2020/05/unnamed.jpg)
 
 一款书签整理工具，有四个选项：
 

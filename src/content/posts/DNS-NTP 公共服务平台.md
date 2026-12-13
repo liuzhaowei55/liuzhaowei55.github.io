@@ -6,7 +6,7 @@ tags: ["解决方案"]
 draft: false
 slug: "188"
 ---
-![](/uploads/2020/02/topic-banner-3-1024x237.png)
+![](/uploads/2020/02/topic-banner-3.png)
 
 ## 公共 DNS
 
