@@ -36,7 +36,7 @@ td.keep(['iframe'])
 
 function rewriteSrc(src) {
   return src
-    .replace(/^https?:\/\/(www\.)?moorper\.com\/wp-content\/uploads\//, '/uploads/')
+    .replace(/^https?:\/\/(www\.)?moorper\.com\/wp-content\/uploads\//, '../../assets/uploads/')
     .replace(/^https?:\/\/(www\.)?moorper\.com\//, '/')
 }
 

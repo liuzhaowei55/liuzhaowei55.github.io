@@ -15,9 +15,21 @@ src/content/posts/     40 篇 Markdown，文件名就是文章标题；URL 由 f
 src/content/pages/     about 页
 src/pages/archives/    /archives（按年份归档）+ /archives/{id}（文章详情）
 src/pages/posts/       /posts（分页的全部文章列表）
-public/uploads/        文章图片，保持 WordPress 的 YYYY/MM 目录结构
+src/assets/uploads/    文章图片（WordPress 的 YYYY/MM 结构），由 Astro 构建时优化
+src/assets/images/     文章图片（原 GitHub Pages 的图片目录）
+public/                仅放 favicon、默认 og 图、pagefind 索引这类必须原样直出的文件
 scripts/import-posts.mjs  从 .import/posts.json 重新生成全部文章
+scripts/localize-assets.mjs  把 public 下的文章图片迁到 src/assets 并改写引用
 ```
+
+## 图片约定
+
+按 Astro 官方建议：**文章图片放 `src/assets/`，`public/` 只放要原样直出的文件**。
+
+- 文章里用相对路径引用：`![](../../assets/uploads/2020/02/foo.png)`
+- 构建时由 sharp 转成 WebP 并生成带 hash 的文件名（`/_astro/foo.xxxx.webp`），同时补 `width`/`height` 和 `loading="lazy"`
+- `public/` 里的图片不会被优化，也不支持 `srcset`，所以只放 `favicon.svg`、`default-og.jpg` 这类站点级资源
+- 文件名不要带空格（Markdown 的 `![]()` 遇到空格会解析失败），用 `-` 代替
 
 ## 本地开发
 

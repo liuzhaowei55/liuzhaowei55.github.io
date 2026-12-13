@@ -177,7 +177,7 @@ for (const file of posts) {
   const withImages = fs.existsSync(imgDir)
     ? body.replace(/\]\((?!https?:|\/|#)([^)\s]+)\)/g, (m, src) =>
         fs.existsSync(path.join(imgDir, decodeURIComponent(src)))
-          ? `](/images/${base}/${src})`
+          ? `](../../assets/images/${base}/${src})`
           : m
       )
     : body
