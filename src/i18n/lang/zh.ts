@@ -46,7 +46,7 @@ export default {
     tagsDesc: "文章中出现过的所有标签。",
 
     postsTitle: "全部文章",
-    postsDesc: "从 2019 年起，共 40 篇。",
+    postsDesc: "按时间倒序，从 2017 年至今。",
 
     archivesTitle: "归档",
     archivesDesc: "按年份排列的全部文章。",
