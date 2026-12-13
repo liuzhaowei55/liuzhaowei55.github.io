@@ -1,0 +1,14 @@
+# 依赖与构建产物
+node_modules/
+dist/
+.astro/
+
+# 本地导入的原始数据（体积大、可从服务器重新导出）
+.import/
+
+# 系统文件
+.DS_Store
+*.log
+
+# Pagefind 搜索索引（构建时生成，从 dist 复制到 public）
+public/pagefind/
