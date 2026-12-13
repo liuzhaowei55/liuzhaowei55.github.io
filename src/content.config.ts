@@ -13,6 +13,8 @@ const posts = defineCollection({
       pubDatetime: z.date(),
       modDatetime: z.date().optional().nullable(),
       title: z.string(),
+      // 自定义 URL：留空则用文件名。迁移来的文章用它保留 WordPress 的 /archives/{id}/
+      slug: z.string().optional(),
       featured: z.boolean().optional(),
       draft: z.boolean().optional(),
       tags: z.array(z.string()).default(["others"]),

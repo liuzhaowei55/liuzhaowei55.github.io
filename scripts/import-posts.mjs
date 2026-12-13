@@ -106,6 +106,12 @@ function fmValue(v) {
   return JSON.stringify(v)
 }
 
+// 文件名与 scripts/rename-posts.mjs 保持一致：用文章标题
+const ILLEGAL = /[/\\:*?"<>|]/g
+function toFileName(title) {
+  return title.replace(ILLEGAL, '-').replace(/\s+/g, ' ').trim().replace(/[. ]+$/, '')
+}
+
 function build(posts) {
   fs.rmSync(OUT, { recursive: true, force: true })
   fs.mkdirSync(OUT, { recursive: true })
@@ -126,13 +132,14 @@ function build(posts) {
       `title: ${fmValue(p.title)}`,
       `description: ${fmValue(excerpt)}`,
       `pubDatetime: ${date}T${time}:00+08:00`,
+      `slug: ${fmValue(String(p.id))}`,
       `tags: [${(tags.length ? tags : [fmValue('未分类')]).join(', ')}]`,
       `draft: false`,
       '---',
       '',
     ].join('\n')
 
-    fs.writeFileSync(path.join(OUT, `${p.id}.md`), front + body + '\n', 'utf8')
+    fs.writeFileSync(path.join(OUT, `${toFileName(p.title)}.md`), front + body + '\n', 'utf8')
   }
 
   console.log(`已生成 ${posts.length} 篇到 ${path.relative(ROOT, OUT)}`)

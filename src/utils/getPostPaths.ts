@@ -20,9 +20,14 @@ function getIdSlug(id: string): string {
   return postId.length > 0 ? String(postId[postId.length - 1]) : id;
 }
 
-function getPostSlugPath(id: string, filePath: string | undefined): string {
+function getPostSlugPath(
+  id: string,
+  filePath: string | undefined,
+  slugOverride?: string
+): string {
   const pathSegments = getPostPathSegments(filePath);
-  const slug = getIdSlug(id);
+  // frontmatter 里的 slug 优先：文件名可以是可读的中文标题，URL 仍用旧的文章 ID
+  const slug = slugOverride?.trim() || getIdSlug(id);
   return pathSegments.length > 0
     ? [...pathSegments, slug].join("/")
     : String(slug);
@@ -33,8 +38,12 @@ function getPostSlugPath(id: string, filePath: string | undefined): string {
  * No base prefix, no locale — Astro handles those at a higher level.
  * e.g. `/examples/my-post`
  */
-export function getPostSlug(id: string, filePath: string | undefined): string {
-  return `/${getPostSlugPath(id, filePath)}`;
+export function getPostSlug(
+  id: string,
+  filePath: string | undefined,
+  slugOverride?: string
+): string {
+  return `/${getPostSlugPath(id, filePath, slugOverride)}`;
 }
 
 /**
@@ -46,7 +55,11 @@ export function getPostSlug(id: string, filePath: string | undefined): string {
 export function getPostUrl(
   id: string,
   filePath: string | undefined,
-  locale: string | undefined = config.site.lang
+  locale: string | undefined = config.site.lang,
+  slugOverride?: string
 ): string {
-  return getRelativeLocaleUrl(locale, `archives/${getPostSlugPath(id, filePath)}`);
+  return getRelativeLocaleUrl(
+    locale,
+    `archives/${getPostSlugPath(id, filePath, slugOverride)}`
+  );
 }

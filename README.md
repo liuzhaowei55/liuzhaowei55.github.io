@@ -11,7 +11,7 @@
 ## 目录
 
 ```
-src/content/posts/     40 篇 Markdown，文件名即原 WordPress 文章 ID
+src/content/posts/     40 篇 Markdown，文件名就是文章标题；URL 由 frontmatter 的 slug 决定
 src/content/pages/     about 页
 src/pages/archives/    /archives（按年份归档）+ /archives/{id}（文章详情）
 src/pages/posts/       /posts（分页的全部文章列表）
@@ -60,7 +60,9 @@ location = /rss.xml {
 }
 ```
 
-URL 约定：文章固定为 `/archives/{id}/`，与 WordPress 时代完全一致，老链接不会 404。
+URL 约定：文章为 `/archives/{slug}/`。迁移来的 40 篇在 frontmatter 里带 `slug: "<原 WordPress ID>"`，
+所以文件名是中文标题、URL 仍是 `/archives/448/` 这种旧地址，老链接不会断。
+新写的文章不填 `slug` 就默认用文件名。
 
 ## 内容迁移
 
